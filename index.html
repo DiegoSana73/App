@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Diego Sana</title>
 <script>
-const URL_SCRIPT = 'PEGA_AQUI_TU_ENLACE_EXEC';
+const URL_SCRIPT = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;600&display=swap';
 // Conexión con Google sin usar las cuentas abiertas en el teléfono
 window.google = { script: { get run() {
   let bien, mal;
@@ -16,7 +16,8 @@ window.google = { script: { get run() {
     withSuccessHandler(f) { bien = f; return o; },
     withFailureHandler(f) { mal = f; return o; },
     aceptar(d) { llamar('aceptar', [d]); },
-    obtenerTema(l, n) { llamar('obtenerTema', [l, n]); }
+    obtenerTema(l, n) { llamar('obtenerTema', [l, n]); },
+    contacto(d) { llamar('contacto', [d]); }
   };
   return o;
 } } };
@@ -54,6 +55,17 @@ window.google = { script: { get run() {
   #barra b { font-size:.9rem; font-weight:600; } #play { width:48px; height:48px; border:0; border-radius:50%; background:#fff; color:var(--noche); grid-column:2; grid-row:1 / span 2; }
   #avance { grid-column:1; width:100%; accent-color:var(--magenta); }
   [hidden] { display:none !important; }
+  #bio p { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+  .entero { hyphens:manual; -webkit-hyphens:manual; }
+  input[type=tel], input[type=date], input[type=time], textarea { width:100%; min-width:0; padding:14px; margin-bottom:10px; background:rgba(5,4,22,.65); color:var(--hielo); border:1px solid var(--borde); border-radius:12px; font:inherit; font-size:16px; color-scheme:dark; }
+  textarea { resize:vertical; }
+  .tipos, .doble { display:flex; gap:8px; } .tipos { margin-bottom:12px; }
+  .tipos label { flex:1; } .tipos input { position:absolute; opacity:0; }
+  .tipos span { display:block; text-align:center; padding:11px; border:1px solid var(--borde); border-radius:50px; font-weight:600; font-size:.88rem; cursor:pointer; }
+  .tipos input:checked + span { background:linear-gradient(90deg,var(--azul),var(--magenta)); border-color:transparent; }
+  .tipos input:focus-visible + span { outline:2px solid #8f96ff; }
+  .doble label { flex:1; min-width:0; font-size:.76rem; color:var(--niebla); }
+  .legal { font-size:.74rem; color:var(--niebla); text-align:center; margin:10px 0 0; }
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -95,6 +107,15 @@ window.google = { script: { get run() {
   <p id="aviso" role="status"></p>
   </section>
 
+  <section class="panel" id="bio" lang="es">
+    <h2>Biografía</h2>
+    <p>Artista chileno de la comuna de <b>Maipú</b>, Diego Sana es <b>compositor, autor de todas sus canciones y hoy está dando sus primeros pasos como productor</b>.</p>
+    <p>Actualmente hace <b>reggaetón</b>, un género que le gusta mucho, y trabaja en paralelo en <b>Diego Sana Indie</b>, un proyecto donde quiere mostrar lo <b>multifacético</b> que es artísticamente.</p>
+    <p>Frontman carismático y cercano a su público, prepara cada show para que sea una experiencia. Siempre está dispuesto a escuchar y probar nuevas iniciativas musicales.</p>
+    <p>Se ha presentado en escenarios de <b><span class="entero">Santiago</span>, Los Andes y la Sexta Región</b>.</p>
+    <p>Hoy busca su <b>proyección nacional</b>, mientras mira de reojo la posibilidad de <b>salir al mundo</b>.</p>
+  </section>
+
   <section class="panel">
     <h2>En vivo</h2>
     <iframe class="video" src="https://www.youtube.com/embed/PnaUoDobqqQ?rel=0&playsinline=1" title="Diego Sana en vivo" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -104,6 +125,29 @@ window.google = { script: { get run() {
   <section class="panel">
     <h2>En Spotify</h2>
     <iframe class="spotify" src="https://open.spotify.com/embed/artist/6u7xzCBtbSTANrAb3FWsZ8?utm_source=generator&theme=0&si=661a22b086f74b85" title="Diego Sana en Spotify" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </section>
+  <section class="panel">
+    <h2>Contrataciones y colaboraciones</h2>
+    <form id="contacto">
+      <div class="tipos">
+        <label><input type="radio" name="tipo" value="Contratación" checked><span>Contratación</span></label>
+        <label><input type="radio" name="tipo" value="Colaboración"><span>Colaboración</span></label>
+      </div>
+      <input name="nombre" placeholder="Nombre o productora" aria-label="Nombre o productora" required maxlength="100">
+      <input name="correo" type="email" placeholder="Correo" aria-label="Correo" required maxlength="150">
+      <input name="telefono" type="tel" placeholder="Teléfono / WhatsApp" aria-label="Teléfono o WhatsApp" maxlength="30">
+      <div id="evento">
+        <div class="doble">
+          <label>Fecha del evento<input name="fecha" type="date" required></label>
+          <label>Hora<input name="hora" type="time"></label>
+        </div>
+        <input name="lugar" placeholder="Ciudad y lugar" aria-label="Ciudad y lugar" maxlength="150">
+      </div>
+      <textarea name="mensaje" rows="4" placeholder="Cuéntanos sobre tu evento o proyecto" aria-label="Mensaje" required maxlength="1500"></textarea>
+      <button class="boton">Enviar solicitud</button>
+      <p class="legal">Usaremos tus datos solo para responder esta solicitud.</p>
+      <p class="legal" id="estado" role="status"></p>
+    </form>
   </section>
   <footer>© 2026 Diego Sana. Todos los derechos reservados.</footer>
 </main>
@@ -160,6 +204,27 @@ audio.onplay = () => $('play').textContent = '❚❚';
 audio.onpause = () => $('play').textContent = '▶';
 audio.ontimeupdate = () => $('avance').value = audio.currentTime / audio.duration * 100 || 0;
 $('avance').oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+</script>
+<script>
+(() => {
+  const f = document.getElementById('contacto'), estado = document.getElementById('estado'), boton = f.querySelector('button');
+  const ajustar = () => {
+    const show = f.elements.tipo.value === 'Contratación';
+    document.getElementById('evento').hidden = !show;
+    f.elements.fecha.required = show;
+  };
+  f.querySelectorAll('[name=tipo]').forEach(r => r.onchange = ajustar);
+  f.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d.tipo !== 'Contratación') d.fecha = d.hora = d.lugar = '';
+    boton.disabled = true; estado.textContent = 'Enviando…';
+    google.script.run
+      .withSuccessHandler(() => { f.reset(); ajustar(); boton.disabled = false; estado.textContent = '¡Gracias! Recibimos tu solicitud.'; })
+      .withFailureHandler(err => { boton.disabled = false; estado.textContent = err.message; })
+      .contacto(d);
+  };
+})();
 </script>
 </body>
 </html>
