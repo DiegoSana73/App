@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Diego Sana</title>
 <script>
-const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbzfBbQ9_x6eQG9tUOuPOtKY36tyuNnIIxeuUUoT9OdC_Mpv5wz9QHJIP__FuWQCjqzKRg/exec';
+const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbymMVEtLAEie4FG8Bguq1KwxH87MqNzILxH3OH7XgRl4zGV0kyRMr4tILS4pGxMyihwWg/exec';
 // Conexión con Google sin usar las cuentas abiertas en el teléfono
 window.google = { script: { get run() {
   let bien, mal;
@@ -66,6 +66,9 @@ window.google = { script: { get run() {
   .tipos input:focus-visible + span { outline:2px solid #8f96ff; }
   .doble label { flex:1; min-width:0; font-size:.76rem; color:var(--niebla); }
   .legal { font-size:.74rem; color:var(--niebla); text-align:center; margin:10px 0 0; }
+  .priv { text-align:left; font-size:.8rem; color:var(--niebla); margin:6px 0 0; } .priv summary { text-align:center; }
+  .priv p { margin:8px 0; hyphens:auto; -webkit-hyphens:auto; text-align:justify; }
+  .legal a, .priv a { color:var(--hielo); }
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -102,6 +105,15 @@ window.google = { script: { get run() {
       </ol>
     </details>
     <label class="check"><input type="checkbox" name="acepto" required> Leí y acepto los términos. Sin autorización escrita no puedo usar el material. Firmo con mi nombre</label>
+    <details class="priv" id="privacidad" lang="es">
+        <summary>Política de privacidad</summary>
+        <p><b>Responsable:</b> Diego Sana. Contacto: <a href="mailto:hola@diegosana.com">hola@diegosana.com</a>.</p>
+        <p><b>Datos que recopilamos:</b> nombre, correo y fecha de aceptación (acceso a temas inéditos); y nombre, correo, teléfono, detalles del evento y mensaje (contrataciones y colaboraciones). No pedimos datos sensibles.</p>
+        <p><b>Para qué los usamos:</b> acreditar la aceptación de los términos, dar acceso al material y responder tu solicitud. No los vendemos ni los usamos para otros fines sin tu consentimiento.</p>
+        <p><b>Dónde se guardan:</b> en servicios de Google (hoja de cálculo y correo) a los que solo accede el responsable.</p>
+        <p><b>Conservación:</b> 2 años, y luego se eliminan.</p>
+        <p><b>Tus derechos:</b> puedes pedir acceso, corrección o eliminación de tus datos escribiendo al correo de contacto.</p>
+      </details>
     <button class="boton">Aceptar y escuchar</button>
   </form>
 
@@ -147,7 +159,7 @@ window.google = { script: { get run() {
       </div>
       <textarea name="mensaje" rows="4" placeholder="Cuéntanos sobre tu evento o proyecto" aria-label="Mensaje" required maxlength="1500"></textarea>
       <button class="boton">Enviar solicitud</button>
-      <p class="legal">Usaremos tus datos solo para responder esta solicitud.</p>
+      <p class="legal">Usaremos tus datos solo para responder esta solicitud. Ver <a href="#privacidad" id="verpriv">política de privacidad</a>.</p>
       <p class="legal" id="estado" role="status"></p>
     </form>
   </section>
@@ -227,6 +239,9 @@ $('avance').oninput = e => { if (audio.duration) audio.currentTime = e.target.va
       .contacto(d);
   };
 })();
+</script>
+<script>
+document.getElementById('verpriv').onclick = () => { const d = document.getElementById('privacidad'); d.open = true; };
 </script>
 </body>
 </html>
